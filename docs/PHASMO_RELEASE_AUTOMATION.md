@@ -90,4 +90,4 @@ When a release is staged:
 7. Discord posts complete or failed.
 8. GitHub Actions calls Phasmo maintenance end.
 
-If no release is staged, the workflow posts a routine maintenance/refresh notice and does not deploy code.
+If no release is staged, the release branch has no commits beyond `main`, or the workflow is run as a dry run, the workflow records the result in GitHub Actions and does not post to Discord. Preflight failures also stay in GitHub Actions because no user-impacting maintenance began. Discord is reserved for real deployment starts, successful completions, and failures after maintenance has started.

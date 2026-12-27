@@ -1,8 +1,8 @@
-# Phasmo Helper v5.8
+# Phasmo Helper v5.9
 
 Phasmo Helper is a Kaizen Creative Application and a standalone Railway-ready FastAPI service. It provides evidence elimination, behavior tracking, shared rooms, OBS overlays, chat guessing, leaderboards, investigation history, analytics, and a searchable ghost encyclopedia.
 
-Supported Phasmophobia version: **0.18.0.1**. This includes the **Deildegast**, the reworked **13 Willow Street**, and the **EMF Level 5 photo** category.
+Packaged support targets Phasmophobia **0.19.0.0 (Quality of Life Part 2)**. This includes **Deildegast** (with `Dildegeist` accepted as an alias), the reworked **13 Willow Street**, restricted map variants, and the **EMF Level 5 photo** category.
 
 ## Architecture
 
@@ -41,7 +41,7 @@ PHASMO_ADMIN_TOKEN=<random integration token>
 PHASMO_OPS_TOKEN=<separate operations token>
 PHASMO_DEV_ADMIN_CODE=<private admin code>
 PHASMO_STATE_DIR=/data/phasmo_state
-PHASMO_APP_VERSION=v5.8.0
+PHASMO_APP_VERSION=v5.9.0
 KAIZEN_PLATFORM_VERSION=contract-1.0
 ```
 

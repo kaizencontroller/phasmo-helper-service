@@ -1,5 +1,16 @@
 # Release Notes
 
+## v5.9.0 - Consolidated investigation and stream release
+
+- Consolidated the v5.8.3-v5.8.11 control, overlay, hunt-risk, polling, and Streamer.bot hotfixes into one packaged release.
+- Moved weather and Ghost Responds To into Control and added the in-place New Round workflow.
+- Added candidate-based Hunt Risk, persistent Low profile / Full screen layouts, and the refreshed fixed 560 x 210 OBS overlay.
+- Removed the KC badge from overlay loading cards and improved stable candidate presentation.
+- Fixed 429 retry loops and the Streamer.bot GET command bridge failure.
+- Corrected Twitch command argument encoding and clarified ready-versus-active integration status.
+- Opened safe investigation commands to viewers while keeping resets, next-round changes, result confirmation, manual ghost overrides, ignore-list changes, and administrative actions restricted.
+- Updated application, manifest, asset, setup, command, troubleshooting, and release metadata to a consistent v5.9.0.
+
 ## v5.8.9 - Polling and rate-limit recovery
 
 - Fixed the normal Control + OBS overlay combination exceeding the room-state read limit.

@@ -84,8 +84,10 @@ jobs:
             local code=$?
             if [[ "$maintenance_started" == "true" ]]; then
               ops_post "/api/phasmo/ops/maintenance/end" '{"success":false,"result":"scheduled release failed","message":"Scheduled Phasmo Helper deployment failed. Manual review needed."}' || true
+              notify_discord "⚠️ Phasmo Helper deployment did not complete. Service may still be in maintenance or read-only mode while the issue is reviewed. Updates will follow here; report unexpected behavior in <#1514082869365178518>."
+            else
+              echo "Scheduled release failed during preflight; no user-impacting maintenance began, so Discord was not notified."
             fi
-            notify_discord "⚠️ Phasmo Helper scheduled deployment failed. Manual review needed."
             exit "$code"
           }
           trap finish_failure ERR
@@ -95,7 +97,7 @@ jobs:
           git fetch origin main
 
           if ! git ls-remote --exit-code --heads origin "$release_branch" >/dev/null 2>&1; then
-            notify_discord "ℹ️ Phasmo Helper routine maintenance window: no release branch named '$release_branch' is staged. Brief Railway refreshes may occur, but no user-facing update is currently scheduled."
+            echo "No release branch named '$release_branch' is staged; nothing user-facing to announce."
             exit 0
           fi
 
@@ -103,16 +105,16 @@ jobs:
           release_sha="$(git rev-parse "origin/$release_branch")"
 
           if git merge-base --is-ancestor "origin/$release_branch" HEAD; then
-            notify_discord "ℹ️ Phasmo Helper routine maintenance window: '$release_branch' has no new commits beyond main. Brief Railway refreshes may occur, but no user-facing update is currently staged."
+            echo "Release branch '$release_branch' has no new commits beyond main; nothing user-facing to announce."
             exit 0
           fi
 
           if [[ "$dry_run" == "true" ]]; then
-            notify_discord "🧪 Phasmo Helper dry-run: release branch '$release_branch' is staged at ${release_sha:0:7}. No deploy was pushed."
+            echo "Dry run: release branch '$release_branch' is staged at ${release_sha:0:7}. No deploy was pushed and Discord was not notified."
             exit 0
           fi
 
-          notify_discord "🟧 Phasmo Helper maintenance starting. Deploying staged release '${release_branch}' (${release_sha:0:7}). Expected window: 15–30 minutes."
+          notify_discord "🟧 Phasmo Helper update deploying. The app may be briefly read-only or unavailable for 15–30 minutes. A completion or failure update will follow here."
           ops_post "/api/phasmo/ops/maintenance/start" "{\"status\":\"deploying\",\"mode\":\"read_only\",\"readOnly\":true,\"blockNewRooms\":true,\"stagedVersion\":\"${release_sha:0:7}\",\"deploymentId\":\"${GITHUB_RUN_ID:-manual}\",\"maintenanceId\":\"phasmo-${release_sha:0:7}\",\"message\":\"Scheduled Phasmo Helper update is deploying. The app may briefly refresh or become read-only.\",\"expectedImpact\":\"Brief downtime or read-only behavior may occur while Railway deploys the update.\"}" || true
           maintenance_started="true"
 
@@ -136,4 +138,4 @@ jobs:
 
           ops_post "/api/phasmo/ops/maintenance/end" "{\"success\":true,\"result\":\"scheduled release complete\",\"message\":\"Phasmo Helper update complete.\",\"deploymentId\":\"${GITHUB_RUN_ID:-manual}\"}" || true
           maintenance_started="false"
-          notify_discord "✅ Phasmo Helper deployment complete. Release '${release_branch}' (${release_sha:0:7}) is now on main."
+          notify_discord "✅ Phasmo Helper update complete and service checks passed. The latest staged release is live. Report unexpected behavior in <#1514082869365178518>."

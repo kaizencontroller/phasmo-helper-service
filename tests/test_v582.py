@@ -53,7 +53,7 @@ def test_weather_and_response_condition_are_on_control_step():
     assert "Investigation Conditions" in page.text
     assert "Live Hunt Risk" in page.text
     assert 'id="newRoundModal"' in page.text
-    assert "/phasmo/static/phasmo.js?v=5.8.11-status" in page.text
+    assert "/phasmo/static/phasmo.js?v=5.9.0" in page.text
     assert "Streamer.bot ready · awaiting command" in page.text
     assert 'id="respondsText" style="display:none!important"' in page.text
     assert 'id="layoutToggle"' in page.text
@@ -118,3 +118,11 @@ def test_streamerbot_get_command_bridge_returns_success():
     payload = response.json()
     assert payload["ok"] is True
     assert payload["state"]["lastCommand"] == "!ev emf5"
+
+
+def test_v590_release_surfaces_are_consistent():
+    version = client.get("/version").json()
+    assert version["application_version"] == "v5.9.0"
+    assert version["game_version"] == "0.19.0.0"
+    assert "One consolidated release" in client.get("/phasmo/whats-new").text
+    assert "v5.9.0" in client.get("/phasmo/release-notes").text

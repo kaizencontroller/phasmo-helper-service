@@ -412,6 +412,15 @@ def phasmo_release_notes(room: str | None = Query(default=None)):
     body = f"""
 <p class="small">Release notes are updated with each packaged build so testers can see what changed without checking GitHub.</p>
 
+<h2>v5.9.0 — Consolidated Investigation and Stream Release</h2>
+<ul>
+  <li><strong>Consolidated:</strong> The control-flow, hunt-risk, display-mode, overlay, polling, and Streamer.bot fixes released across v5.8.3-v5.8.11.</li>
+  <li><strong>Improved:</strong> Weather and response conditions now live in Control, with an in-place New Round workflow and candidate-based Hunt Risk.</li>
+  <li><strong>Refreshed:</strong> Low profile / Full screen layouts and the fixed 560 x 210 OBS overlay, including stable candidates and badge-free loading cards.</li>
+  <li><strong>Fixed:</strong> Rate-limit retry loops, the Streamer.bot GET bridge, Twitch command argument encoding, and ready-versus-active integration status.</li>
+  <li><strong>Secured:</strong> Safe investigation commands are viewer-accessible, while resets, contract changes, result confirmation, manual overrides, moderation, and administrative operations stay restricted.</li>
+</ul>
+
 <h2>v5.8.2 — Game v0.19 Compatibility</h2>
 <ul>
   <li><strong>Updated:</strong> Supported game and content metadata for Quality of Life Part 2.</li>
@@ -925,7 +934,7 @@ def phasmo_timeline(room: str | None = Query(default=None), code: str | None = Q
 def phasmo_whats_new():
     game = get_registry().game_version
     features = "".join(f"<li>{html.escape(str(item))}</li>" for item in game.get("features", []))
-    return _simple_info_page("What's New in v5.8.2", f"<h2>Quality of Life Part 2 compatibility</h2><p>The helper now supports the new Restricted Prison, Brownstone High School, and Point Hope variants while retaining the Deildegast and reworked Willow Street content.</p><h2>Supported game update</h2><p>Phasmophobia {html.escape(str(game.get('supportedVersion')))} - {html.escape(str(game.get('updateName')))}</p><ul>{features}</ul><p><a href='/phasmo/encyclopedia'>Open the Ghost Encyclopedia</a></p>")
+    return _simple_info_page("What's New in v5.9.0", f"<h2>One consolidated release</h2><p>v5.9.0 packages the recent Control, New Round, hunt-risk, display, OBS overlay, polling, Streamer.bot, and command-permission improvements into one consistent update.</p><h2>Safer community control</h2><p>Viewer-safe investigation commands are open by default. Resets, contract changes, result confirmation, manual overrides, moderation, and administrative operations remain restricted.</p><h2>Supported game content</h2><p>Phasmophobia {html.escape(str(game.get('supportedVersion')))} - {html.escape(str(game.get('updateName')))}</p><ul>{features}</ul><p><a href='/phasmo/encyclopedia'>Open the Ghost Encyclopedia</a> or <a href='/phasmo/release-notes'>read the full release notes</a>.</p>")
 
 
 @router.get("/phasmo/jumpscare-video")
